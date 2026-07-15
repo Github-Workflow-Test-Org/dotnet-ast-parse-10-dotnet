@@ -1,5 +1,5 @@
 # dotnet-ast-parse
-Changed packager image to karthik one
+Changed packager image to karthik one added debug and reverted manual change added build action packager 
 A Roslyn-based command-line tool to parse C# and Razor source files and serialize their Abstract Syntax Trees (AST) to Protocol Buffer binary format.
 
 ## Features
