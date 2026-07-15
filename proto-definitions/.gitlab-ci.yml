@@ -1,0 +1,18 @@
+stages:
+  - validate
+
+# Validate proto syntax
+validate:proto:
+  stage: validate
+  image: ubuntu:22.04
+  before_script:
+    - apt-get update && apt-get install -y protobuf-compiler
+  script:
+    - echo "Validating Protocol Buffer files..."
+    - find . -name "*.proto" -type f | while read proto_file; do
+        echo "Checking $proto_file";
+        protoc --proto_path=. -o/dev/null "$proto_file" || exit 1;
+      done
+  only:
+    - merge_requests
+    - main

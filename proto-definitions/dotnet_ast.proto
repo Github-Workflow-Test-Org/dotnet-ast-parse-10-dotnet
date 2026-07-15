@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package Veracode.DotNet.Ast;
+
+// --- Top-level syntax tree ---
+message SyntaxTree {
+  string source_file_path = 1;
+  int32 total_nodes_and_tokens_count = 2;
+  SyntaxElement root = 3;
+}
+
+message SyntaxElement {
+  int32 id = 1;                  // unique per tree
+  string kind = 2;               // Kind().ToString()
+  string type_name = 3;          // class type
+  Location location = 4;
+  repeated Trivia leading_trivia = 5;
+  repeated Trivia trailing_trivia = 6;
+  oneof element {
+    Node node = 7;
+    Token token = 8;
+  }
+}
+
+// SyntaxNode
+message Node {
+  repeated SyntaxElement children = 1;   // child nodes or tokens
+}
+
+// SyntaxToken
+message Token {
+  string text = 1;               // literal text
+}
+
+// SyntaxTrivia
+message Trivia {
+  string kind = 1;               // Kind().ToString()
+  string text = 2;               // ToString()
+  Location location = 3;
+}
+
+message Location {
+  int32 span_start = 1;          // SpanStart (character offset)
+  int32 span_length = 2;         // Span.Length (character count)
+  int32 start_line = 3;          // starting line number
+  int32 end_line = 4;            // ending line number
+}
