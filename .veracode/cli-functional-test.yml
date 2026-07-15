@@ -1,0 +1,34 @@
+name: dotbet-ast-parse
+testcases:
+- name: Verify artifacts are being generated for self-contained applications
+  steps:
+  - script: |
+      cd ../
+      veracode package --source . --type directory --output .veracode/output/auto --trust
+    assertions:
+          - result.code ShouldEqual 0
+          - result.timeseconds ShouldBeLessThan 100
+          - result.systemout ShouldContainSubstring "Publish successful"
+          - result.systemout ShouldContainSubstring ".veracode/output/auto/veracode-auto-pack-dotnet-ast-view-dotnet.zip"
+          - result.systemout ShouldContainSubstring ".veracode/output/auto/veracode-auto-pack-dotnet-ast-parse-dotnet.zip"
+          - result.systemout ShouldContainSubstring "Successfully created 2 artifact(s)."
+
+  - type: check-zip-count
+    zip-file: "veracode-auto-pack-dotnet-ast-view-dotnet.zip"
+    assertions:
+      - result.zip-file.count ShouldEqual 7
+
+  - type: check-zip-contents
+    zip-file: "veracode-auto-pack-dotnet-ast-view-dotnet.zip"
+    assertions:
+      - result.zip-file.difference ShouldBeEmpty
+
+  - type: check-zip-count
+    zip-file: "veracode-auto-pack-dotnet-ast-parse-dotnet.zip"
+    assertions:
+      - result.zip-file.count ShouldEqual 12
+
+  - type: check-zip-contents
+    zip-file: "veracode-auto-pack-dotnet-ast-parse-dotnet.zip"
+    assertions:
+      - result.zip-file.difference ShouldBeEmpty

@@ -1,0 +1,13 @@
+Google.Protobuf.dll
+Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
+Microsoft.AspNetCore.Razor.Language.dll
+Microsoft.CodeAnalysis.CSharp.dll
+Microsoft.CodeAnalysis.Razor.dll
+Microsoft.CodeAnalysis.dll
+System.CommandLine.dll
+dotnet-ast-parse.deps.json
+dotnet-ast-parse.dll
+dotnet-ast-parse.pdb
+protobuf-net.Core.dll
+protobuf-net.dll
+Total files:       12

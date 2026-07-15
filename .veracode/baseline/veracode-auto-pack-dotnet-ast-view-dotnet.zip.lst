@@ -1,0 +1,8 @@
+Google.Protobuf.dll
+System.CommandLine.dll
+dotnet-ast-view.deps.json
+dotnet-ast-view.dll
+dotnet-ast-view.pdb
+protobuf-net.Core.dll
+protobuf-net.dll
+Total files:        7

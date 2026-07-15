@@ -1,0 +1,83 @@
+stages:
+  - Build
+  - Publish
+  - Tagging
+
+variables:
+  LINUX_RID: "linux-x64"
+  WINDOWS_RID: "win-x64"
+  PACKAGE_NAME: "dotnet-ast-parse"
+  OUTPUT_DIR: "publish"
+  GIT_SUBMODULE_STRATEGY: recursive
+
+.define-version:
+  before_script:
+    - export VERSION=$(xmllint --xpath 'string(//Version[1])' dotnet-ast-parse/dotnet-ast-parse.csproj)
+    - echo "Version -> ${VERSION}"
+
+# Build:
+#   stage: Build
+#   when: manual
+#   image: mcr.microsoft.com/dotnet/sdk:10.0
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+#       when: always
+#     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+#       when: always
+    
+#   before_script:
+#     - apt-get update && apt-get install -y libxml2-utils
+#     - !reference [.define-version, before_script]
+#   script:
+#     - rm -rf $OUTPUT_DIR
+#     - dotnet publish dotnet-ast-parse/dotnet-ast-parse.csproj -c Release -r $LINUX_RID -o $OUTPUT_DIR/$LINUX_RID
+#     - dotnet publish dotnet-ast-parse/dotnet-ast-parse.csproj -c Release -r $WINDOWS_RID -o $OUTPUT_DIR/$WINDOWS_RID
+#     - (cd $OUTPUT_DIR && tar -czf ../${PACKAGE_NAME}-${VERSION}.tar.gz *)
+#   artifacts:
+#     paths:
+#       - "${PACKAGE_NAME}-*.tar.gz"
+#     expire_in: 30 days
+
+# Publish:
+#   stage: Publish
+#   when: manual
+#   image: alpine:latest
+#   rules:
+#     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH # Automatically publish on push to main
+#       when: on_success
+#     - if: $CI_PIPELINE_SOURCE == "merge_request_event" # Manually publish on merge requests
+#       when: manual
+#       allow_failure: true # to avoid blocked state for the whole pipeline
+#   before_script:
+#     - apk add --no-cache libxml2-utils curl
+#     - !reference [.define-version, before_script]
+#   script:
+#     - export TARBALL_NAME=${PACKAGE_NAME}-${VERSION}.tar.gz
+#     - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file ${TARBALL_NAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${VERSION}/${TARBALL_NAME}"'
+
+# Tagging:
+#   stage: Tagging
+#   when: manual
+#   image: alpine:latest
+#   rules:
+#     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH # Automatically tag on push to main
+#       when: on_success
+#   before_script:
+#     - apk add --no-cache libxml2-utils git
+#     - !reference [.define-version, before_script]
+#   script:
+#     - export TAG_NAME=v${VERSION}
+#     - git remote set-url origin https://oath2:${CI_PUSH_TOKEN}@gitlab.laputa.veracode.io/${CI_PROJECT_PATH}.git
+#     - git config --global user.email "${GITLAB_USER_EMAIL}"
+#     - git config --global user.name "${GITLAB_USER_ID}"
+#     - git checkout "${CI_COMMIT_BRANCH}"
+#     - export PREVIOUS_TAG_NAME=$(git tag --list | sort -V | tail -n1)
+#     - echo "Previous tag name -> ${PREVIOUS_TAG_NAME}"
+#     - echo "This tag name -> ${TAG_NAME}"
+#     - |
+#       if [ "$PREVIOUS_TAG_NAME" == "${TAG_NAME}" ] ; then
+#         git tag -d ${PREVIOUS_TAG_NAME}
+#         git push origin --delete ${PREVIOUS_TAG_NAME}
+#       fi
+#     - git tag ${TAG_NAME}
+#     - git push origin --tags

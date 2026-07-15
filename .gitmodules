@@ -1,0 +1,3 @@
+[submodule "proto-definitions"]
+	path = proto-definitions
+	url = https://gitlab.laputa.veracode.io/static/schema/proto-definitions.git
