@@ -5,7 +5,7 @@ A Roslyn-based command-line tool to parse C# and Razor source files and serializ
 ## Features
  sssss
 - **C# Parsing**: Parse `.cs` files and serialize to Protobuf binary format
-- **Razor Support**: Parse `.cshtml` and `.razor` files
+- **Razor Support**: Parse `.cshtml` and `.razor` filesf
 - **Batch Processing**: Process entire directories recursively
 - **AST Viewer**: GUI tree view for visualizing AST structure
 - **Console Output**: Detailed recursive AST display with line numbers and span information
