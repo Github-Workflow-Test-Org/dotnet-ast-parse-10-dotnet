@@ -1,9 +1,9 @@
-# dotnet-ast-parse
+# dotnet-ast-parsef
 Changed packager image to karthik one added debug and reverted manual change added build action packager  - proto defination added
 A Roslyn-based command-line tool to parse C# and Razor source files and serialize their Abstract Syntax Trees (AST) to Protocol Buffer binary format.
 
 ## Features
- sssss
+ sssssf
 - **C# Parsing**: Parse `.cs` files and serialize to Protobuf binary format
 - **Razor Support**: Parse `.cshtml` and `.razor` filesf
 - **Batch Processing**: Process entire directories recursively
